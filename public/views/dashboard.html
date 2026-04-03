@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Seu painel na plataforma Dev Estágios." />
+  <title>Dev Estágios — Painel</title>
+  <link rel="stylesheet" href="/css/teste.css" />
+</head>
+
+<body>
+
+  <header>
+    <a href="/" style="font-size:1.05rem; font-weight:700; color:var(--clr-text); text-decoration:none;">🚀 Dev Estágios</a>
+    <nav class="accessibility-bar" aria-label="Opções de acessibilidade">
+      <button id="btn-dark-mode"     onclick="toggleDarkMode()"     aria-pressed="false" title="Modo escuro">🌙 Modo Escuro</button>
+      <button id="btn-high-contrast" onclick="toggleHighContrast()" aria-pressed="false" title="Alto contraste">◑ Alto Contraste</button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="profile" aria-label="Perfil do desenvolvedor">
+
+      <article class="profile-card">
+        <img id="user-avatar" src="" alt="Foto de perfil" width="96" height="96" />
+        <hgroup>
+          <h2 id="user-name"></h2>
+          <p id="user-login"></p>
+          <p class="bio" id="user-bio"></p>
+          <ul class="stats" aria-label="Estatísticas">
+            <li><strong id="stat-repos"></strong> repositórios</li>
+            <li><strong id="stat-followers"></strong> seguidores</li>
+            <li><strong id="stat-following"></strong> seguindo</li>
+          </ul>
+          <button class="btn btn-secondary" onclick="logout()">Sair</button>
+        </hgroup>
+      </article>
+
+      <section aria-labelledby="title-jobs">
+        <h2 id="title-jobs">🎯 Vagas Disponíveis</h2>
+        <p style="color:var(--clr-muted);font-size:0.9rem;margin-bottom:16px;">
+          Clique em "Ver Roadmap" para saber o que aprender para cada vaga.
+        </p>
+        <ul class="repos" id="jobs-list" aria-label="Lista de vagas"></ul>
+      </section>
+
+      <section aria-labelledby="title-repos" style="margin-top:40px;">
+        <h2 id="title-repos">📂 Repositórios Recentes</h2>
+        <ul class="repos" id="repos-list" aria-label="Lista de repositórios"></ul>
+      </section>
+
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 Dev Estágios. Todos os direitos reservados.</p>
+  </footer>
+
+  <script src="/js/accessibility.js"></script>
+  <script>
+    async function init() {
+      const res = await fetch("/api/user");
+      if (res.status === 401) { window.location.href = "/login"; return; }
+      const user = await res.json();
+      renderProfile(user);
+      loadJobs();
+    }
+
+    function renderProfile(user) {
+      document.getElementById("user-avatar").src        = user.avatar    ?? "";
+      document.getElementById("user-name").textContent  = user.name      ?? user.email;
+      document.getElementById("user-login").textContent = user.login ? `@${user.login}` : "";
+      document.getElementById("user-bio").textContent   = user.bio       ?? "";
+      document.getElementById("stat-repos").textContent     = user.publicRepos ?? "-";
+      document.getElementById("stat-followers").textContent = user.followers   ?? "-";
+      document.getElementById("stat-following").textContent = user.following   ?? "-";
+
+      const list = document.getElementById("repos-list");
+      (user.repos ?? []).forEach(repo => {
+        const item = document.createElement("li");
+        item.innerHTML = `
+          <a href="${repo.url}" target="_blank" rel="noopener noreferrer">${repo.name}</a>
+          <p>${repo.description ?? "Sem descrição"}</p>
+          <footer>
+            ${repo.language ? `<span>${repo.language}</span>` : ""}
+            <span>⭐ ${repo.stars}</span>
+            <span>🍴 ${repo.forks}</span>
+          </footer>`;
+        list.appendChild(item);
+      });
+    }
+
+    async function loadJobs() {
+      const res  = await fetch("/api/jobs");
+      const jobs = await res.json();
+      const list = document.getElementById("jobs-list");
+      jobs.forEach(job => {
+        const item = document.createElement("li");
+        const lvl  = { estagio:"Estágio", junior:"Júnior", pleno:"Pleno" }[job.level] ?? job.level;
+        item.innerHTML = `
+          <a href="/roadmap?job=${job.id}">${job.title}</a>
+          <p>${job.company} · ${lvl}</p>
+          <footer>
+            <a href="/roadmap?job=${job.id}" class="btn btn-primary" style="font-size:.8rem;padding:6px 14px;">
+              🗺️ Ver Roadmap
+            </a>
+          </footer>`;
+        list.appendChild(item);
+      });
+    }
+
+    function logout() { window.location.href = "/auth/logout"; }
+
+    init();
+  </script>
+
+</body>
+</html>

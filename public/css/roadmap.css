@@ -1,0 +1,399 @@
+/* =====================
+   roadmap.css
+   Estilos exclusivos da página de Roadmap
+   Depende das variáveis definidas em teste.css
+===================== */
+
+/* =====================
+   HEADER — ajuste para ter link no logo
+===================== */
+header .logo {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--clr-text);
+  text-decoration: none;
+}
+
+header .logo:hover {
+  text-decoration: none;
+  opacity: 0.8;
+}
+
+/* =====================
+   ESTADOS DA PÁGINA (loading / error)
+===================== */
+.state-msg {
+  text-align: center;
+  color: var(--clr-muted);
+  font-size: 1rem;
+  margin-top: 80px;
+}
+
+.state-msg.error {
+  color: var(--clr-error-txt);
+}
+
+/* =====================
+   LAYOUT PRINCIPAL DO ROADMAP
+===================== */
+#roadmap-main {
+  max-width: 860px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 40px 24px;
+}
+
+/* =====================
+   CABEÇALHO DO ROADMAP
+===================== */
+.roadmap-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 24px;
+  margin-bottom: 32px;
+  flex-wrap: wrap;
+}
+
+.roadmap-breadcrumb {
+  font-size: 0.85rem;
+  color: var(--clr-muted);
+  margin-bottom: 8px;
+}
+
+.roadmap-breadcrumb a {
+  color: var(--clr-muted);
+}
+
+.roadmap-breadcrumb a:hover {
+  color: var(--clr-link);
+}
+
+.roadmap-header h1 {
+  font-size: 1.6rem;
+  margin-bottom: 4px;
+}
+
+.muted {
+  color: var(--clr-muted);
+  font-size: 0.9rem;
+}
+
+/* =====================
+   CARD DE MATCH
+===================== */
+.match-card {
+  background: var(--clr-surface);
+  border: 1px solid var(--clr-border);
+  border-radius: var(--radius-lg);
+  padding: 20px 24px;
+  min-width: 200px;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.match-label {
+  font-size: 0.8rem;
+  color: var(--clr-muted);
+  margin-bottom: 6px;
+}
+
+.match-percent {
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: var(--clr-text);
+  margin-bottom: 10px;
+}
+
+progress {
+  width: 100%;
+  height: 8px;
+  border-radius: 4px;
+  border: none;
+  background: var(--clr-border);
+  margin-bottom: 10px;
+}
+
+/* Cores da barra de progresso conforme o % */
+progress.bar-good::-webkit-progress-value { background: #238636; }
+progress.bar-mid::-webkit-progress-value  { background: #d29922; }
+progress.bar-low::-webkit-progress-value  { background: #f85149; }
+progress.bar-good::-moz-progress-bar { background: #238636; }
+progress.bar-mid::-moz-progress-bar  { background: #d29922; }
+progress.bar-low::-moz-progress-bar  { background: #f85149; }
+progress::-webkit-progress-bar { background: var(--clr-border); border-radius: 4px; }
+
+.match-tip {
+  font-size: 0.8rem;
+  color: var(--clr-muted);
+}
+
+/* =====================
+   RESUMO NUMÉRICO
+===================== */
+.summary-stats {
+  list-style: none;
+  display: flex;
+  gap: 24px;
+  flex-wrap: wrap;
+  background: var(--clr-surface);
+  border: 1px solid var(--clr-border);
+  border-radius: var(--radius-md);
+  padding: 16px 24px;
+  margin-bottom: 40px;
+  font-size: 0.9rem;
+  color: var(--clr-muted);
+}
+
+.summary-stats strong {
+  color: var(--clr-text);
+  font-size: 1.1rem;
+}
+
+.summary-stats li.has    { color: #2ea043; }
+.summary-stats li.missing { color: var(--clr-link); }
+
+/* =====================
+   SEÇÕES (já sabe / trilha)
+===================== */
+#section-known,
+#section-learn {
+  margin-bottom: 48px;
+}
+
+#section-known h2,
+#section-learn h2 {
+  font-size: 1.2rem;
+  margin-bottom: 6px;
+}
+
+.section-subtitle {
+  font-size: 0.85rem;
+  color: var(--clr-muted);
+  margin-bottom: 20px;
+}
+
+/* =====================
+   LISTA DE SKILLS
+===================== */
+.skill-list,
+.skill-trail {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.skill-trail {
+  /* Mantém a numeração do <ol> mas com estilo próprio */
+  padding-left: 0;
+  counter-reset: trail-counter;
+}
+
+.skill-trail .skill-item {
+  counter-increment: trail-counter;
+  position: relative;
+  padding-left: 48px;
+}
+
+.skill-trail .skill-item::before {
+  content: counter(trail-counter);
+  position: absolute;
+  left: 0;
+  top: 16px;
+  width: 32px;
+  height: 32px;
+  background: var(--clr-border);
+  border-radius: var(--radius-full);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--clr-muted);
+}
+
+/* Skill concluída: número fica verde */
+.skill-trail .skill-item.status-concluido::before {
+  background: #238636;
+  color: #fff;
+}
+
+/* =====================
+   CARD DE SKILL
+===================== */
+.skill-item {
+  background: var(--clr-surface);
+  border: 1px solid var(--clr-border);
+  border-radius: var(--radius-md);
+  padding: 16px 20px;
+  transition: border-color 0.2s;
+}
+
+.skill-item.status-em_progresso {
+  border-color: var(--clr-link);
+}
+
+.skill-item.status-concluido {
+  border-color: #238636;
+  opacity: 0.7;
+}
+
+.skill-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+  /* Remove estilos de <footer> que herdaria do teste.css */
+  border: none;
+  padding: 0;
+  text-align: left;
+}
+
+.skill-name {
+  font-weight: 600;
+  font-size: 1rem;
+}
+
+/* Badges de importância */
+.skill-badge {
+  font-size: 0.7rem;
+  padding: 2px 8px;
+  border-radius: 20px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.skill-badge.obrigatoria {
+  background: rgba(248, 81, 73, 0.15);
+  color: #f85149;
+}
+
+.skill-badge.desejavel {
+  background: rgba(88, 166, 255, 0.15);
+  color: var(--clr-link);
+}
+
+/* Badge tipo (hard/soft) */
+.skill-type-tag {
+  font-size: 0.7rem;
+  color: var(--clr-muted);
+  margin-left: auto;
+}
+
+/* Status atual da skill */
+.skill-status-label {
+  font-size: 0.8rem;
+  color: var(--clr-muted);
+  margin-bottom: 14px;
+}
+
+/* =====================
+   BARRA DE CONFIANÇA (skills que já sabe)
+===================== */
+meter.skill-confidence {
+  width: 100%;
+  height: 6px;
+  margin-top: 8px;
+  display: block;
+}
+
+.skill-confidence-label {
+  font-size: 0.75rem;
+  color: var(--clr-muted);
+  display: block;
+  margin-top: 4px;
+}
+
+/* =====================
+   RECURSOS DE APRENDIZADO
+===================== */
+.resources {
+  list-style: none;
+  border-top: 1px solid var(--clr-border);
+  padding-top: 12px;
+  margin-bottom: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.resources li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 0.875rem;
+}
+
+.resource-type {
+  font-size: 0.75rem;
+  color: var(--clr-muted);
+  min-width: 90px;
+  text-transform: capitalize;
+}
+
+.resource-duration {
+  font-size: 0.75rem;
+  color: var(--clr-muted);
+}
+
+.resource-free {
+  font-size: 0.7rem;
+  background: rgba(35, 134, 54, 0.15);
+  color: #2ea043;
+  padding: 2px 8px;
+  border-radius: 20px;
+  font-weight: 600;
+}
+
+.no-resources {
+  font-size: 0.85rem;
+  color: var(--clr-muted);
+  margin-bottom: 12px;
+}
+
+.empty {
+  color: var(--clr-muted);
+  font-size: 0.9rem;
+  padding: 12px 0;
+}
+
+/* =====================
+   BOTÕES DE PROGRESSO
+===================== */
+.skill-actions {
+  display: flex;
+  gap: 8px;
+  /* Remove estilos de <nav> se herdados */
+  border: none;
+  padding: 0;
+}
+
+.btn-status {
+  background: var(--clr-bg);
+  color: var(--clr-muted);
+  border: 1px solid var(--clr-border);
+  border-radius: var(--radius-sm);
+  padding: 6px 14px;
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.btn-status:hover {
+  border-color: var(--clr-link);
+  color: var(--clr-text);
+}
+
+.btn-status.active {
+  background: var(--clr-accent);
+  color: #fff;
+  border-color: var(--clr-accent);
+}
+
+body.high-contrast .btn-status.active {
+  color: #000;
+}

@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Entre na sua conta Dev Estágios." />
+  <title>Dev Estágios — Entrar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/auth.css" />
+</head>
+
+<body>
+
+  <header>
+    <a href="/" class="logo" aria-label="Dev Estágios — início">
+      <span aria-hidden="true">🚀</span> Dev Estágios
+    </a>
+    <a href="/cadastro" class="header-link">
+      Não tem conta? <strong>Criar grátis</strong>
+    </a>
+  </header>
+
+  <main>
+    <article class="auth-card">
+
+      <!-- Cabeçalho -->
+      <header class="card-header">
+        <span class="card-icon" aria-hidden="true">👋</span>
+        <h1>Bem-vindo de volta</h1>
+        <p>Entre na sua conta para continuar</p>
+      </header>
+
+      <!-- Alerta de erro -->
+      <output class="alert error" id="alert" role="alert" aria-live="assertive"></output>
+
+      <!-- Login com GitHub -->
+      <a href="/auth/github" class="btn-github" aria-label="Entrar com GitHub">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/>
+        </svg>
+        Continuar com GitHub
+      </a>
+
+      <p class="divider"><span>ou entre com e-mail</span></p>
+
+      <!-- Formulário -->
+      <form id="form" novalidate>
+
+        <fieldset class="field">
+          <label for="email">E-mail</label>
+          <input
+            type="email" id="email" name="email"
+            placeholder="seu@email.com"
+            autocomplete="email" inputmode="email" required
+          />
+          <span class="field-error" id="email-err" role="alert">⚠ Informe um e-mail válido.</span>
+        </fieldset>
+
+        <fieldset class="field">
+          <label for="password">Senha</label>
+          <span class="pass-wrap">
+            <input
+              type="password" id="password" name="password"
+              placeholder="Sua senha"
+              autocomplete="current-password" required
+            />
+            <button type="button" class="toggle-pass" aria-label="Mostrar senha" onclick="togglePass('password',this)">👁</button>
+          </span>
+          <span class="field-error" id="pass-err" role="alert">⚠ Informe sua senha.</span>
+        </fieldset>
+
+        <button type="submit" class="btn-submit" id="btn">Entrar na plataforma</button>
+
+      </form>
+
+      <p class="card-footer">
+        Ainda não tem conta? <a href="/cadastro">Criar conta grátis</a>
+      </p>
+
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; 2025 Dev Estágios. Todos os direitos reservados.</p>
+  </footer>
+
+  <script>
+    // ── Utilitários ──────────────────────────────────
+    const $ = id => document.getElementById(id);
+
+    function validEmail(v) {
+      return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim());
+    }
+
+    function setError(inputId, errId, show) {
+      const el  = $(inputId);
+      const err = $(errId);
+      el.classList.toggle("invalid", show);
+      err.classList.toggle("visible", show);
+      el.setAttribute("aria-invalid", show);
+    }
+
+    function showAlert(msg, type = "error") {
+      const el = $("alert");
+      el.textContent = msg;
+      el.className = `alert ${type} visible`;
+    }
+
+    function hideAlert() { $("alert").className = "alert error"; }
+
+    // ── Toggle senha ─────────────────────────────────
+    function togglePass(id, btn) {
+      const el = $(id);
+      const hidden = el.type === "password";
+      el.type = hidden ? "text" : "password";
+      btn.textContent = hidden ? "🙈" : "👁";
+      btn.setAttribute("aria-label", hidden ? "Ocultar senha" : "Mostrar senha");
+    }
+
+    // ── Validação em tempo real ───────────────────────
+    $("email").addEventListener("blur",   () => setError("email",    "email-err", !validEmail($("email").value)));
+    $("password").addEventListener("blur",() => setError("password", "pass-err",  $("password").value === ""));
+
+    ["email","password"].forEach(id => {
+      $(id).addEventListener("input", () => {
+        $(id).classList.remove("invalid");
+        $(`${id === "email" ? "email" : "pass"}-err`).classList.remove("visible");
+        hideAlert();
+      });
+    });
+
+    // ── Submit ────────────────────────────────────────
+    $("form").addEventListener("submit", async e => {
+      e.preventDefault();
+      hideAlert();
+
+      const email = $("email").value.trim();
+      const pass  = $("password").value;
+      let err = false;
+
+      if (!validEmail(email))   { setError("email",    "email-err", true); err = true; }
+      if (pass.trim() === "")   { setError("password", "pass-err",  true); err = true; }
+      if (err) return;
+
+      const btn = $("btn");
+      btn.disabled    = true;
+      btn.textContent = "Entrando...";
+
+      try {
+        const res  = await fetch("/api/auth/login", {
+          method:  "POST",
+          headers: { "Content-Type": "application/json" },
+          body:    JSON.stringify({ email, password: pass }),
+        });
+        const data = await res.json();
+        if (!res.ok) { showAlert(data.error ?? "Erro ao entrar. Tente novamente."); return; }
+        window.location.href = data.redirect ?? "/dashboard";
+      } catch {
+        showAlert("Erro de conexão. Verifique sua internet.");
+      } finally {
+        btn.disabled    = false;
+        btn.textContent = "Entrar na plataforma";
+      }
+    });
+
+    // Erro vindo da URL (?error=...)
+    const urlErr = new URLSearchParams(window.location.search).get("error");
+    if (urlErr) {
+      const msgs = {
+        auth_failed:  "Falha na autenticação com GitHub.",
+        token_failed: "Não foi possível obter o token do GitHub.",
+        server_error: "Erro interno. Tente novamente.",
+      };
+      showAlert(msgs[urlErr] ?? `Erro: ${urlErr}`);
+    }
+  </script>
+
+</body>
+</html>

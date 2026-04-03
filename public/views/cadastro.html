@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Crie sua conta Dev Estágios como desenvolvedor ou empresa." />
+  <title>Dev Estágios — Criar conta</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/auth.css" />
+</head>
+
+<body>
+
+  <header>
+    <a href="/" class="logo" aria-label="Dev Estágios — início">
+      <span aria-hidden="true">🚀</span> Dev Estágios
+    </a>
+    <a href="/login" class="header-link">
+      Já tem conta? <strong>Entrar</strong>
+    </a>
+  </header>
+
+  <main>
+    <article class="auth-card auth-card--wide">
+
+      <!-- Cabeçalho -->
+      <header class="card-header">
+        <span class="card-icon" aria-hidden="true">🚀</span>
+        <h1>Criar conta grátis</h1>
+        <p>Escolha como deseja usar a plataforma</p>
+      </header>
+
+      <!-- Alerta geral -->
+      <output class="alert error" id="alert" role="alert" aria-live="assertive"></o>
+
+      <!-- Tabs Dev / Empresa -->
+      <nav class="type-tabs" aria-label="Tipo de conta" role="tablist">
+        <button
+          class="tab-btn active" id="tab-dev"
+          role="tab" aria-selected="true" aria-controls="fields-dev"
+          onclick="switchTab('dev')"
+        >
+          <span class="tab-icon">👨‍💻</span> Desenvolvedor
+        </button>
+        <button
+          class="tab-btn" id="tab-empresa"
+          role="tab" aria-selected="false" aria-controls="fields-empresa"
+          onclick="switchTab('empresa')"
+        >
+          <span class="tab-icon">🏢</span> Empresa
+        </button>
+      </nav>
+
+      <!-- ══════════ FORMULÁRIO ══════════ -->
+      <form id="form" novalidate>
+
+        <input type="hidden" id="user-type" value="dev" />
+
+        <!-- ── Campos comuns ───────────────────────────── -->
+        <fieldset class="field">
+          <label for="email">E-mail</label>
+          <input type="email" id="email" name="email"
+            placeholder="seu@email.com"
+            autocomplete="email" inputmode="email" required />
+          <span class="field-error" id="email-err" role="alert">⚠ Informe um e-mail válido.</span>
+        </fieldset>
+
+        <fieldset class="field">
+          <label for="password">Senha</label>
+          <span class="pass-wrap">
+            <input type="password" id="password" name="password"
+              placeholder="Mínimo 8 caracteres"
+              autocomplete="new-password" required />
+            <button type="button" class="toggle-pass" aria-label="Mostrar senha" onclick="togglePass('password',this)">👁</button>
+          </span>
+          <span class="strength" id="strength-wrap" aria-live="polite">
+            <span class="strength-track"><span class="strength-fill" id="strength-bar"></span></span>
+            <span class="strength-label" id="strength-label"></span>
+          </span>
+          <span class="field-error" id="pass-err" role="alert">⚠ Mínimo 8 caracteres.</span>
+        </fieldset>
+
+        <fieldset class="field">
+          <label for="confirm">Confirmar senha</label>
+          <span class="pass-wrap">
+            <input type="password" id="confirm" name="confirm"
+              placeholder="Repita a senha"
+              autocomplete="new-password" required />
+            <button type="button" class="toggle-pass" aria-label="Mostrar confirmação" onclick="togglePass('confirm',this)">👁</button>
+          </span>
+          <span class="field-error" id="confirm-err" role="alert">⚠ As senhas não coincidem.</span>
+        </fieldset>
+
+        <!-- ── Campos do Desenvolvedor ────────────────── -->
+        <span class="fields-group" id="fields-dev" role="tabpanel" aria-labelledby="tab-dev">
+
+          <span class="field-row">
+            <fieldset class="field">
+              <label for="dev-nome">Nome</label>
+              <input type="text" id="dev-nome" name="nome"
+                placeholder="Seu nome"
+                autocomplete="given-name" required />
+              <span class="field-error" id="dev-nome-err" role="alert">⚠ Informe seu nome.</span>
+            </fieldset>
+            <fieldset class="field">
+              <label for="dev-sobre">Sobrenome <span class="opt">(opcional)</span></label>
+              <input type="text" id="dev-sobre" name="sobrenome"
+                placeholder="Seu sobrenome"
+                autocomplete="family-name" />
+            </fieldset>
+          </span>
+
+          <fieldset class="field">
+            <label for="dev-github">Usuário GitHub <span class="opt">(opcional)</span></label>
+            <input type="text" id="dev-github" name="github_login"
+              placeholder="seu-usuario"
+              autocomplete="off" spellcheck="false" />
+            <span class="field-error" id="dev-github-err" role="alert">⚠ Apenas letras, números e hífens.</span>
+          </fieldset>
+
+          <fieldset class="field">
+            <label for="dev-nivel">Nível de experiência</label>
+            <select id="dev-nivel" name="nivel" required>
+              <option value="" disabled selected>Selecione...</option>
+              <option value="iniciante">Iniciante — menos de 1 ano</option>
+              <option value="intermediario">Intermediário — 1 a 3 anos</option>
+              <option value="avancado">Avançado — 3+ anos</option>
+            </select>
+            <span class="field-error" id="dev-nivel-err" role="alert">⚠ Selecione seu nível.</span>
+          </fieldset>
+
+        </span>
+
+        <!-- ── Campos da Empresa ──────────────────────── -->
+        <span class="fields-group" id="fields-empresa" role="tabpanel" aria-labelledby="tab-empresa" hidden>
+
+          <fieldset class="field">
+            <label for="emp-razao">Razão social</label>
+            <input type="text" id="emp-razao" name="razao_social"
+              placeholder="Nome oficial da empresa"
+              autocomplete="organization" required />
+            <span class="field-error" id="emp-razao-err" role="alert">⚠ Informe a razão social.</span>
+          </fieldset>
+
+          <fieldset class="field">
+            <label for="emp-fantasia">Nome fantasia <span class="opt">(opcional)</span></label>
+            <input type="text" id="emp-fantasia" name="nome_fantasia"
+              placeholder="Como a empresa é conhecida" />
+          </fieldset>
+
+          <fieldset class="field">
+            <label for="emp-cnpj">CNPJ</label>
+            <input type="text" id="emp-cnpj" name="cnpj"
+              placeholder="00.000.000/0000-00"
+              inputmode="numeric" maxlength="18" required />
+            <span class="field-error" id="emp-cnpj-err" role="alert">⚠ CNPJ inválido (14 dígitos).</span>
+          </fieldset>
+
+          <span class="field-row">
+            <fieldset class="field">
+              <label for="emp-setor">Setor</label>
+              <select id="emp-setor" name="setor" required>
+                <option value="" disabled selected>Selecione...</option>
+                <option value="tecnologia">Tecnologia</option>
+                <option value="financeiro">Financeiro</option>
+                <option value="educacao">Educação</option>
+                <option value="saude">Saúde</option>
+                <option value="varejo">Varejo</option>
+                <option value="industria">Indústria</option>
+                <option value="consultoria">Consultoria</option>
+                <option value="outro">Outro</option>
+              </select>
+              <span class="field-error" id="emp-setor-err" role="alert">⚠ Selecione o setor.</span>
+            </fieldset>
+
+            <fieldset class="field">
+              <label for="emp-tamanho">Tamanho</label>
+              <select id="emp-tamanho" name="tamanho" required>
+                <option value="" disabled selected>Selecione...</option>
+                <option value="micro">Micro (até 9)</option>
+                <option value="pequena">Pequena (10–49)</option>
+                <option value="media">Média (50–249)</option>
+                <option value="grande">Grande (250+)</option>
+              </select>
+              <span class="field-error" id="emp-tamanho-err" role="alert">⚠ Selecione o tamanho.</span>
+            </fieldset>
+          </span>
+
+          <fieldset class="field">
+            <label for="emp-site">Site <span class="opt">(opcional)</span></label>
+            <input type="url" id="emp-site" name="site"
+              placeholder="https://suaempresa.com.br"
+              inputmode="url" autocomplete="url" />
+            <span class="field-error" id="emp-site-err" role="alert">⚠ URL inválida. Inclua https://</span>
+          </fieldset>
+
+        </span>
+
+        <button type="submit" class="btn-submit" id="btn">Criar minha conta</button>
+
+      </form>
+
+      <!-- GitHub só aparece para dev -->
+      <span id="github-wrap">
+        <p class="divider"><span>ou cadastre com</span></p>
+        <a href="/auth/github" class="btn-github" aria-label="Cadastrar com GitHub">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/>
+          </svg>
+          Continuar com GitHub
+        </a>
+      </span>
+
+      <p class="card-footer">
+        Já tem conta? <a href="/login">Entrar na plataforma</a>
+      </p>
+
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; 2025 Dev Estágios. Todos os direitos reservados.</p>
+  </footer>
+
+  <script>
+    const $ = id => document.getElementById(id);
+
+    // ── Tabs ─────────────────────────────────────────
+    function switchTab(type) {
+      const isEmp = type === "empresa";
+      $("tab-dev").classList.toggle("active", !isEmp);
+      $("tab-empresa").classList.toggle("active",  isEmp);
+      $("tab-dev").setAttribute("aria-selected", !isEmp);
+      $("tab-empresa").setAttribute("aria-selected", isEmp);
+      $("fields-dev").hidden     =  isEmp;
+      $("fields-empresa").hidden = !isEmp;
+      $("github-wrap").hidden    =  isEmp;
+      $("user-type").value       = type;
+      clearErrors();
+    }
+
+    // ── Máscara CNPJ ─────────────────────────────────
+    $("emp-cnpj").addEventListener("input", function () {
+      let v = this.value.replace(/\D/g, "").slice(0, 14);
+      if (v.length > 12) v = v.replace(/^(\d{2})(\d{3})(\d{3})(\d{4})(\d{2})$/, "$1.$2.$3/$4-$5");
+      else if (v.length > 8) v = v.replace(/^(\d{2})(\d{3})(\d{3})(\d{0,4})/, "$1.$2.$3/$4");
+      else if (v.length > 5) v = v.replace(/^(\d{2})(\d{3})(\d{0,3})/, "$1.$2.$3");
+      else if (v.length > 2) v = v.replace(/^(\d{2})(\d{0,3})/, "$1.$2");
+      this.value = v;
+    });
+
+    // ── Força da senha ───────────────────────────────
+    $("password").addEventListener("input", function () {
+      const v = this.value;
+      const wrap  = $("strength-wrap");
+      const bar   = $("strength-bar");
+      const label = $("strength-label");
+      if (!v) { wrap.classList.remove("visible"); return; }
+      wrap.classList.add("visible");
+      let s = 0;
+      if (v.length >= 8)           s++;
+      if (v.length >= 12)          s++;
+      if (/[A-Z]/.test(v))         s++;
+      if (/[0-9]/.test(v))         s++;
+      if (/[^A-Za-z0-9]/.test(v))  s++;
+      const lvls = [
+        { l:"Muito fraca", c:"#f85149", w:"20%" },
+        { l:"Fraca",       c:"#e3b341", w:"40%" },
+        { l:"Regular",     c:"#d29922", w:"60%" },
+        { l:"Forte",       c:"#3fb950", w:"80%" },
+        { l:"Muito forte", c:"#56d364", w:"100%" },
+      ];
+      const lv = lvls[Math.min(s, 4)];
+      bar.style.width      = lv.w;
+      bar.style.background = lv.c;
+      label.textContent    = lv.l;
+    });
+
+    // ── Toggle senha ─────────────────────────────────
+    function togglePass(id, btn) {
+      const el = $(id);
+      const h  = el.type === "password";
+      el.type  = h ? "text" : "password";
+      btn.textContent = h ? "🙈" : "👁";
+      btn.setAttribute("aria-label", h ? "Ocultar senha" : "Mostrar senha");
+    }
+
+    // ── Utilitários de validação ──────────────────────
+    function validEmail(v)  { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()); }
+    function validCNPJ(v)   { return v.replace(/\D/g, "").length === 14; }
+    function validURL(v)    { try { new URL(v); return true; } catch { return false; } }
+    function validGH(v)     { return v === "" || /^[a-zA-Z0-9-]+$/.test(v.trim()); }
+
+    function setErr(inputId, errId, show) {
+      const el  = $(inputId);
+      const err = $(errId);
+      if (!el || !err) return;
+      el.classList.toggle("invalid", show);
+      err.classList.toggle("visible", show);
+      el.setAttribute("aria-invalid", show);
+    }
+
+    function showAlert(msg, type = "error") {
+      const el = $("alert");
+      el.textContent = msg;
+      el.className = `alert ${type} visible`;
+      el.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    function hideAlert() { $("alert").className = "alert error"; }
+
+    function clearErrors() {
+      document.querySelectorAll(".invalid").forEach(el => el.classList.remove("invalid"));
+      document.querySelectorAll(".field-error.visible").forEach(el => el.classList.remove("visible"));
+      hideAlert();
+    }
+
+    // Limpa erro ao digitar
+    document.querySelectorAll("input, select").forEach(el => {
+      el.addEventListener("input", function () {
+        this.classList.remove("invalid");
+        const err = $(`${this.id}-err`) || $(`${this.id.replace("emp-","emp-").replace("dev-","dev-")}-err`);
+        if (err) err.classList.remove("visible");
+        hideAlert();
+      });
+    });
+
+    // Blur em tempo real
+    $("email").addEventListener("blur",   () => setErr("email",   "email-err",   !validEmail($("email").value)));
+    $("password").addEventListener("blur",() => setErr("password","pass-err",    $("password").value.length < 8));
+    $("confirm").addEventListener("blur", () => setErr("confirm", "confirm-err", $("confirm").value !== $("password").value));
+    $("dev-github").addEventListener("blur",() => setErr("dev-github","dev-github-err", !validGH($("dev-github").value)));
+    $("emp-cnpj").addEventListener("blur",  () => setErr("emp-cnpj",  "emp-cnpj-err",   !validCNPJ($("emp-cnpj").value)));
+    $("emp-site").addEventListener("blur",  () => {
+      if ($("emp-site").value.trim()) setErr("emp-site","emp-site-err", !validURL($("emp-site").value));
+    });
+
+    // ── Submit ────────────────────────────────────────
+    $("form").addEventListener("submit", async e => {
+      e.preventDefault();
+      hideAlert();
+
+      const type    = $("user-type").value;
+      const email   = $("email").value.trim();
+      const pass    = $("password").value;
+      const confirm = $("confirm").value;
+      let hasErr    = false;
+
+      if (!validEmail(email))     { setErr("email",    "email-err",   true); hasErr = true; }
+      if (pass.length < 8)        { setErr("password", "pass-err",    true); hasErr = true; }
+      if (pass !== confirm)       { setErr("confirm",  "confirm-err", true); hasErr = true; }
+
+      if (type === "dev") {
+        const nome  = $("dev-nome").value.trim();
+        const nivel = $("dev-nivel").value;
+        const gh    = $("dev-github").value.trim();
+        if (!nome)              { setErr("dev-nome",   "dev-nome-err",   true); hasErr = true; }
+        if (!nivel)             { setErr("dev-nivel",  "dev-nivel-err",  true); hasErr = true; }
+        if (!validGH(gh))       { setErr("dev-github", "dev-github-err", true); hasErr = true; }
+      } else {
+        const razao   = $("emp-razao").value.trim();
+        const cnpj    = $("emp-cnpj").value.trim();
+        const setor   = $("emp-setor").value;
+        const tamanho = $("emp-tamanho").value;
+        const site    = $("emp-site").value.trim();
+        if (!razao)              { setErr("emp-razao",   "emp-razao-err",   true); hasErr = true; }
+        if (!validCNPJ(cnpj))    { setErr("emp-cnpj",    "emp-cnpj-err",    true); hasErr = true; }
+        if (!setor)              { setErr("emp-setor",   "emp-setor-err",   true); hasErr = true; }
+        if (!tamanho)            { setErr("emp-tamanho", "emp-tamanho-err", true); hasErr = true; }
+        if (site && !validURL(site)) { setErr("emp-site","emp-site-err", true); hasErr = true; }
+      }
+
+      if (hasErr) {
+        document.querySelector(".invalid")?.scrollIntoView({ behavior:"smooth", block:"center" });
+        return;
+      }
+
+      // Monta payload
+      const payload = { type, email, password: pass };
+
+      if (type === "dev") {
+        payload.nome         = $("dev-nome").value.trim();
+        payload.sobrenome    = $("dev-sobre").value.trim();
+        payload.github_login = $("dev-github").value.trim();
+        payload.nivel        = $("dev-nivel").value;
+      } else {
+        payload.razao_social  = $("emp-razao").value.trim();
+        payload.nome_fantasia = $("emp-fantasia").value.trim();
+        payload.cnpj          = $("emp-cnpj").value.replace(/\D/g, "");
+        payload.setor         = $("emp-setor").value;
+        payload.tamanho       = $("emp-tamanho").value;
+        payload.site          = $("emp-site").value.trim();
+      }
+
+      const btn = $("btn");
+      btn.disabled    = true;
+      btn.textContent = "Criando conta...";
+
+      try {
+        const res  = await fetch("/api/auth/register", {
+          method:  "POST",
+          headers: { "Content-Type": "application/json" },
+          body:    JSON.stringify(payload),
+        });
+        const data = await res.json();
+        if (!res.ok) { showAlert(data.error ?? "Erro ao criar conta. Tente novamente."); return; }
+        showAlert("Conta criada! Redirecionando...", "success");
+        setTimeout(() => window.location.href = data.redirect ?? "/dashboard", 1200);
+      } catch {
+        showAlert("Erro de conexão. Verifique sua internet.");
+      } finally {
+        btn.disabled    = false;
+        btn.textContent = "Criar minha conta";
+      }
+    });
+  </script>
+
+</body>
+</html>
